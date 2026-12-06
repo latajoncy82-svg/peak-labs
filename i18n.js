@@ -214,8 +214,8 @@
       'about.lead': '[0] is an independent Polish software studio and laboratory founded by [1]. Every tool in our ecosystem is engineered for calm clarity, zero tracking, and effortless performance on Windows 10 and 11 — combining the distraction-free [2] interface with deep technical automation.',
       'about.jumpBrowser': 'v1.2.1 · 148K Adblock & HTTPS-First',
       'about.jumpLauncher': 'v1.5.1 · .peak Hosting & 3D Skins',
-      'about.jumpAudio': 'v1.1.0 · TikTok, IG, YT Shorts & Widgets',
-      'about.jumpReleases': '17 direct installers, APKs & changelogs',
+      'about.jumpAudio': 'v1.2.0 · TikTok, IG, YT Shorts & Auto-Update',
+      'about.jumpReleases': '18 direct installers, APKs & changelogs',
       'about.card1Title': 'Peak Cinema & Summit Glass Design',
       'about.card1Desc': 'Full-bleed alpine vistas, dark obsidian surfaces, hairline borders, and frosted glass panels replace noisy boxes — putting your web page or game launch front and center.',
       'about.card2Title': 'Peak Shield 148K & HTTPS-First',
@@ -296,8 +296,8 @@
       'audio.f4Desc': 'Native arm64/armv7/x86_64 Rust library for parsing, sniffing, waveforms & search.',
       'audio.f5Title': '64-Bar Waveform & Speed',
       'audio.f5Desc': 'Interactive waveform seek bar, 0.8x–1.25x playback speed & sleep timer.',
-      'audio.f6Title': 'Zero Telemetry · Free APK',
-      'audio.f6Desc': 'No ads, no accounts, and direct signed Android .apk download from Peak Studio.',
+      'audio.f6Title': 'Auto-Updates & Zero Telemetry',
+      'audio.f6Desc': 'Built-in in-app updater, no ads, no accounts, and signed .apk from Peak Studio.',
       'audio.dlBtn': 'Download Peak Audio (.apk)',
       'audio.dlMoreTitle': 'More Peak Audio download options',
       'dl.apkTitle': 'Android Package (.apk)',
@@ -478,8 +478,8 @@
       'about.lead': '[0] to niezależne polskie studio i laboratorium software’owe założone przez [1]. Każde narzędzie w naszym ekosystemie projektujemy z myślą o przejrzystości, braku śledzenia i błyskawicznym działaniu na Windows 10 i 11 — łącząc kinowy interfejs [2] z głęboką automatyzacją.',
       'about.jumpBrowser': 'v1.2.1 · Adblock 148K i HTTPS-First',
       'about.jumpLauncher': 'v1.5.1 · Hosting .peak i Skiny 3D',
-      'about.jumpAudio': 'v1.1.0 · TikTok, IG, YT Shorts & Widżety',
-      'about.jumpReleases': '17 instalatorów, APK i list zmian',
+      'about.jumpAudio': 'v1.2.0 · TikTok, IG, YT Shorts & Auto-Update',
+      'about.jumpReleases': '18 instalatorów, APK i list zmian',
       'about.card1Title': 'Design Peak Cinema & Summit Glass',
       'about.card1Desc': 'Pełnoekranowe panoramy górskie, głębokie ciemne powierzchnie, cienkie linie 1 px i matowe szkło zastępują zbędne ramki — oddając przestrzeń stronie lub grze.',
       'about.card2Title': 'Peak Shield 148K & HTTPS-First',
@@ -560,8 +560,8 @@
       'audio.f4Desc': 'Skompilowana biblioteka arm64/armv7/x86_64 do parsowania, fali dźwiękowej i wyszukiwania.',
       'audio.f5Title': 'Fala dźwiękowa i szybkość',
       'audio.f5Desc': '64-słupkowa fala do przewijania, zmiana prędkości 0.8x–1.25x oraz wyłącznik czasowy.',
-      'audio.f6Title': 'Zero telemetrii · Darmowe APK',
-      'audio.f6Desc': 'Bez reklam, bez kont i bezpośrednie pobieranie podpisanego pliku .apk ze strony studia.',
+      'audio.f6Title': 'Auto-aktualizacje & Zero telemetrii',
+      'audio.f6Desc': 'Wbudowane aktualizacje w aplikacji, brak reklam, brak kont i podpisane APK ze strony.',
       'audio.dlBtn': 'Pobierz Peak Audio (.apk)',
       'audio.dlMoreTitle': 'Więcej opcji pobierania Peak Audio',
       'dl.apkTitle': 'Paczka Android (.apk)',
@@ -2537,6 +2537,10 @@
         name: 'Peak Launcher 1.0.0 — First Mountain Summit Release',
         body: '### Key Features in v1.0.0\n- **PEAK Mountain Theme (Night Summit & Glacial Day)**: cohesive alpine interface with mountain panoramas and layered ridge silhouettes.\n- **All Minecraft Versions**: complete Mojang catalog (`925+` releases from Alpha and Beta to `26.3` and the latest snapshots) with isolated profiles.\n- **Easy Mod Management**: built-in Modrinth catalog with automatic dependency resolution (`Fabric API`), one-click **Peak FPS Boost Pack**, and convenient `.jar` **Drag & Drop**.\n- **Automatic Java (8 / 17 / 21 / 25) & Fabric Loader Installer**: automatically detects the required Java runtime for your Minecraft version and downloads official Eclipse Temurin and Fabric packages.'
       },
+      'audio:v1.2.0': {
+        name: 'Peak Audio 1.2.0 — Fixed Instagram Reels & In-App Auto-Updates',
+        body: '### What\'s new in v1.2.0\n- **Fixed Instagram Reels Downloader**: new Chromium `WebView` extractor paired with a recursive Rust Polaris/Relay JSON parser (`xig_polaris_media` / `video_versions`) and network `.mp4` stream capture.\n- **In-App Auto-Updates**: checks GitHub Releases & Peak Studio on startup (or manually in **Settings → App Updates**), displays changelog banner, downloads the signed `.apk` in-app, and launches Android installer in-place without losing offline tracks or playlists.\n- **Includes all v1.1.0 features**: TikTok + Instagram + YT Shorts, low-quality edit video with sound, Full Edit / Cover mode toggle, Cover Frame Picker, and 2 Home Screen Widgets.'
+      },
       'audio:v1.1.0': {
         name: 'Peak Audio 1.1.0 — Instagram, YT Shorts, Full Edit Video, Cover Picker & Home Widgets',
         body: '### What\'s new in v1.1.0\n- **Multi-Platform Offline Downloader**: paste links or share directly from **TikTok**, **Instagram Reels**, and **YouTube Shorts** (`tiktok.com`, `instagram.com/reel/`, `youtube.com/shorts/`).\n- **Low-Quality Edit Video With Sound**: optionally save a lightweight MP4 edit clip alongside offline audio (automatically muxed via `MediaMuxer` for YouTube Shorts).\n- **Full Edit / Cover Toggle + Cover Frame Picker**: switch between looped full edit video and static cover inside Now Playing or Settings, and scrub any frame from the edit timeline to set as custom cover art.\n- **2 Native Android Home Screen Widgets**: 4×2 Player Card and 4×1 Mini Bar with cover art, loop mode switcher, Play/Pause/Next/Prev controls, and 1-tap pinning from Settings.\n- **Refreshed Peak Cinema GUI**: subtle aurora backdrop, animated equalizer on active tracks, and platform filters in Library.'
@@ -2606,6 +2610,10 @@
       'launcher:v1.0.0': {
         name: 'Peak Launcher 1.0.0 — Pierwsze wydanie Szczytu Gór',
         body: '### Najważniejsze funkcje wydania 1.0.0\n- **Motyw Góry PEAK (Nocny Szczyt i Lodowcowy Dzień)**: spójny alpejski interfejs z panoramami szczytów i warstwami górskich grani.\n- **Wszystkie wersje Minecraft**: pełny katalog Mojang (`925+` wydań od Alphy i Bety po `26.3` oraz najnowsze snapshoty) wraz z izolowanymi profilami.\n- **Łatwe dodawanie modów**: wbudowany katalog Modrinth z automatycznym instalowaniem wymaganych zależności (`Fabric API`), **Pakiet Peak FPS Boost** jednym kliknięciem oraz wygodny **Drag & Drop** plików `.jar`.\n- **Automatyczna instalacja Javy (8 / 17 / 21 / 25) i Fabric Loadera**: launcher sam wykrywa brakującą wersję Javy dla wybranego Minecrafta i pobiera oficjalne pakiety Eclipse Temurin oraz Fabric.'
+      },
+      'audio:v1.2.0': {
+        name: 'Peak Audio 1.2.0 — Naprawiony Instagram Reels i Auto-Aktualizacje',
+        body: '### Co się zmieniło w wersji 1.2.0\n- **Naprawione pobieranie z Instagrama (Reels / Posty / /share/reel/)**: nowy ekstraktor **Chromium WebView** z rekurencyjnym parserem Polaris/Relay w Rust (`xig_polaris_media` / `video_versions`) i przechwytywaniem strumieni MP4.\n- **Automatyczne aktualizacje w aplikacji**: sprawdzanie nowych wydań po uruchomieniu i w **Ustawieniach**, baner powiadomienia, pobieranie `.apk` bezpośrednio w aplikacji i instalacja bez utraty utworów oraz playlist.\n- **Wszystkie funkcje z v1.1.0**: TikTok + Instagram + YT Shorts, edity w niskiej jakości z dźwiękiem, przełącznik Cały edit / Okładka, wybór klatki okładki oraz 2 widżety na ekran główny.'
       },
       'audio:v1.1.0': {
         name: 'Peak Audio 1.1.0 — Instagram, YT Shorts, Edity wideo, Okładki i Widżety',

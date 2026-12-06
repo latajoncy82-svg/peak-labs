@@ -151,7 +151,7 @@
     'audio-player': {
       product: 'audio',
       name: 'Peak Audio · Android',
-      fallbackTag: 'v1.1.0',
+      fallbackTag: 'v1.2.0',
       icon: './assets/audio-icon-64.png',
       summaryKey: 'stage.audioPlayerSummary',
       tagKeys: ['stage.audioPlayerTag1', 'stage.audioPlayerTag2', 'stage.audioPlayerTag3'],
@@ -567,7 +567,7 @@
 
     const tag =
       latest.tag ||
-      (productKey === 'browser' ? 'v1.2.1' : productKey === 'audio' ? 'v1.1.0' : 'v1.5.1');
+      (productKey === 'browser' ? 'v1.2.1' : productKey === 'audio' ? 'v1.2.0' : 'v1.5.1');
     const installer = latest.assets?.installer;
     const portable = latest.assets?.portable;
     const apk = latest.assets?.apk;
