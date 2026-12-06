@@ -1814,7 +1814,7 @@ html[data-theme='light'] .hero-title {
 .eco-table-head,
 .eco-row {
   display: grid;
-  grid-template-columns: 1fr 1fr 1fr;
+  grid-template-columns: 1.1fr 1fr 1fr 1fr;
   gap: 14px;
   padding: 15px 20px;
   align-items: center;
@@ -2045,6 +2045,12 @@ html[data-theme='light'] .hero-title {
   background: var(--emerald-soft);
   color: var(--emerald);
   border: 1px solid rgba(16, 185, 129, 0.28);
+}
+
+.release-product-pill.audio {
+  background: rgba(129, 140, 248, 0.16);
+  color: #a5b4fc;
+  border: 1px solid rgba(129, 140, 248, 0.34);
 }
 
 .release-tag {
@@ -2791,6 +2797,12 @@ html[data-theme='light'] .rail-item.is-active .rail-dot::before {
     content: 'Peak Launcher: ';
     font-weight: 600;
     color: var(--emerald);
+  }
+
+  .eco-row > span:nth-child(4)::before {
+    content: 'Peak Audio: ';
+    font-weight: 600;
+    color: #a5b4fc;
   }
 }
 

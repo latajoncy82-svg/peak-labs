@@ -3,17 +3,17 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>PEAK LABS — Software Studio | Peak Browser &amp; Peak Launcher</title>
+  <title>PEAK LABS — Software Studio | Peak Browser, Peak Launcher &amp; Peak Audio</title>
   <meta
     name="description"
-    content="PEAK LABS is an independent software studio founded by Mikołaj Grynienko. Creators of Peak Browser (v1.2.1 with 148,604 adblock rules) and Peak Launcher (v1.5.1 with .peak hosting and 3D skins)."
+    content="PEAK LABS is an independent software studio founded by Mikołaj Grynienko. Creators of Peak Browser, Peak Launcher, and Peak Audio (Android APK with Rust Core)."
   />
   <meta name="author" content="Mikołaj Grynienko" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="PEAK LABS — Software Studio | Peak Browser &amp; Peak Launcher" />
+  <meta property="og:title" content="PEAK LABS — Software Studio | Peak Browser, Peak Launcher &amp; Peak Audio" />
   <meta
     property="og:description"
-    content="Independent software studio PEAK LABS (peaklabstudio.vercel.app) — creators of Peak Browser v1.2.1 and Peak Launcher v1.5.1. Founder: Mikołaj Grynienko."
+    content="Independent software studio PEAK LABS (peaklabstudio.vercel.app) — creators of Peak Browser, Peak Launcher, and Peak Audio for Android. Founder: Mikołaj Grynienko."
   />
   <meta property="og:url" content="https://peaklabstudio.vercel.app" />
   <link rel="icon" type="image/svg+xml" href="./assets/peaklabs-logo.svg" />
@@ -263,6 +263,8 @@
               <span class="pill-pair">Peak Browser <strong id="hero-pill-browser-ver">v1.2.1</strong></span>
               <span class="pill-sep" aria-hidden="true">·</span>
               <span class="pill-pair">Peak Launcher <strong id="hero-pill-launcher-ver">v1.5.1</strong></span>
+              <span class="pill-sep" aria-hidden="true">·</span>
+              <span class="pill-pair">Peak Audio <strong id="hero-pill-audio-ver">v1.0.0</strong></span>
             </span>
             <span class="pill-arrow" aria-hidden="true">→</span>
           </a>
@@ -310,6 +312,16 @@
               <span class="notranslate" translate="no">Peak Launcher <strong id="hero-quick-launcher-ver">v1.5.1</strong></span>
               <span class="quick-pill-ext notranslate" translate="no">.exe</span>
             </a>
+            <a
+              id="hero-quick-audio"
+              class="quick-pill"
+              href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v1.0.0/Peak-Audio-Android-1.0.0.apk"
+              download="Peak-Audio-Android-1.0.0.apk"
+            >
+              <img src="./assets/audio-icon-64.png" alt="" width="18" height="18" />
+              <span class="notranslate" translate="no">Peak Audio <strong id="hero-quick-audio-ver">v1.0.0</strong></span>
+              <span class="quick-pill-ext notranslate" translate="no">.apk</span>
+            </a>
           </div>
         </div>
 
@@ -337,6 +349,9 @@
                 <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="browser-settings" data-i18n="hero.stageBrowserSettings">
                   Peak Shield · 148K
                 </button>
+                <button class="stage-tab" type="button" role="tab" aria-selected="false" data-stage="audio-player" data-i18n="hero.stageAudioPlayer">
+                  Peak Audio · Android
+                </button>
               </div>
               <button
                 id="stage-zoom-btn"
@@ -362,7 +377,7 @@
               />
               <div class="stage-live-badge notranslate" translate="no">
                 <span class="pulse-dot" aria-hidden="true"></span>
-                <span>WINDOWS 10 / 11 · X64</span>
+                <span id="stage-platform-badge">WINDOWS 10 / 11 · X64</span>
               </div>
             </div>
 
@@ -396,7 +411,7 @@
                       <path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8" />
                       <path d="M3 12.2v1a.8.8 0 0 0 .8.8h8.4a.8.8 0 0 0 .8-.8v-1" />
                     </svg>
-                    <span data-i18n="hero.stageDownload">Download Installer</span>
+                    <span id="stage-download-label" data-i18n="hero.stageDownload">Download Installer</span>
                     <span id="stage-download-size" class="btn-size-tag notranslate" translate="no">117.7 MB</span>
                   </a>
                   <a id="stage-details-link" class="btn-stage-more" href="#projekt-launcher" data-i18n="hero.stageDetails">
@@ -461,6 +476,14 @@
               <div>
                 <strong class="notranslate" translate="no">Peak Launcher</strong>
                 <span data-i18n="about.jumpLauncher">v1.5.1 · .peak Hosting &amp; 3D Skins</span>
+              </div>
+              <span class="jump-arrow" aria-hidden="true">→</span>
+            </a>
+            <a href="#projekt-audio" class="jump-card spotlight-card">
+              <img src="./assets/audio-icon-64.png" alt="" width="34" height="34" />
+              <div>
+                <strong class="notranslate" translate="no">Peak Audio</strong>
+                <span data-i18n="about.jumpAudio">v1.0.0 · Offline TikTok Audio (Android)</span>
               </div>
               <span class="jump-arrow" aria-hidden="true">→</span>
             </a>
@@ -538,7 +561,7 @@
       <div class="container">
         <div class="section-head reveal">
           <span class="section-kicker" data-i18n="projects.kicker">OUR PROJECTS · FLAGSHIP APPLICATIONS</span>
-          <h2 data-i18n="projects.title">Two flagship applications for Windows</h2>
+          <h2 data-i18n="projects.title">Three flagship applications for Windows &amp; Android</h2>
           <p data-i18n="projects.lead">Switch live product views, enlarge any screenshot in the fullscreen Lightbox, or download the latest release directly.</p>
         </div>
 
@@ -913,6 +936,167 @@
               </div>
             </div>
           </article>
+
+          <!-- Project 03: Peak Audio v1.0.0 -->
+          <article id="projekt-audio" class="project-showcase spotlight-card reveal">
+            <div class="project-header">
+              <div class="project-identity">
+                <img src="./assets/audio-icon.png" alt="Peak Audio icon" class="project-icon" />
+                <div>
+                  <div class="project-badges">
+                    <span class="project-num" data-i18n="audio.num">PROJECT 03</span>
+                    <span class="project-cat" data-i18n="audio.cat">Android Offline Audio</span>
+                    <span id="audio-version-badge" class="mono-badge notranslate" translate="no">v1.0.0</span>
+                  </div>
+                  <h3 class="notranslate" translate="no">Peak Audio</h3>
+                </div>
+              </div>
+              <p class="project-summary" data-i18n="audio.summary">
+                Fast Android music player powered by a compiled <strong class="notranslate" translate="no">Rust Core</strong> — download TikTok audio offline, loop tracks with screen off, and build custom playlists.
+              </p>
+            </div>
+
+            <div class="project-body">
+              <div class="project-gallery">
+                <div class="gallery-bar">
+                  <span class="gallery-caption" data-i18n="audio.galleryCaption">Peak Audio mobile preview</span>
+                  <div class="gallery-tabs" role="group" aria-label="Peak Audio views" data-i18n-aria="audio.viewsAria">
+                    <button class="project-preview-tab active" type="button" data-project="audio" data-preview="player" data-i18n="audio.tabPlayer">Player &amp; Loop</button>
+                    <button class="project-preview-tab" type="button" data-project="audio" data-preview="tiktok" data-i18n="audio.tabTiktok">TikTok Downloader</button>
+                    <button class="project-preview-tab" type="button" data-project="audio" data-preview="playlists" data-i18n="audio.tabPlaylists">Offline Playlists</button>
+                  </div>
+                </div>
+                <div class="gallery-frame">
+                  <img
+                    id="audio-preview-img"
+                    src="./assets/audio-player.png?v=1"
+                    alt="Peak Audio — Offline Loop Player (Screen-Off Media3)"
+                    class="gallery-img"
+                  />
+                  <button
+                    id="audio-zoom-btn"
+                    class="gallery-zoom-btn"
+                    type="button"
+                    title="Enlarge in Lightbox"
+                    data-i18n-title="common.enlargeTitle"
+                    aria-label="Enlarge Peak Audio screenshot"
+                    data-i18n-aria="audio.zoomAria"
+                  >
+                    <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round">
+                      <path d="M6 2.5H2.5V6M10 2.5h3.5V6M6 13.5H2.5V10M10 13.5h3.5V10" />
+                    </svg>
+                    <span data-i18n="common.enlarge">Enlarge</span>
+                  </button>
+                </div>
+              </div>
+
+              <div class="project-details">
+                <div class="feature-pills-grid">
+                  <div class="feature-mini">
+                    <strong data-i18n="audio.f1Title">TikTok Audio Downloader</strong>
+                    <span data-i18n="audio.f1Desc">Paste links or share straight from TikTok; saves Music MP3 or lossless M4A audio.</span>
+                  </div>
+                  <div class="feature-mini">
+                    <strong data-i18n="audio.f2Title">Screen-Off Loop Playback</strong>
+                    <span data-i18n="audio.f2Desc">AndroidX Media3 foreground service with WakeLock keeps looping when locked.</span>
+                  </div>
+                  <div class="feature-mini">
+                    <strong data-i18n="audio.f3Title">100% Offline &amp; Playlists</strong>
+                    <span data-i18n="audio.f3Desc">Create custom color playlists, reorder tracks, and import local audio files.</span>
+                  </div>
+                  <div class="feature-mini">
+                    <strong data-i18n="audio.f4Title">Compiled Rust Native Core</strong>
+                    <span data-i18n="audio.f4Desc">Native arm64/armv7/x86_64 Rust library for parsing, sniffing, waveforms &amp; search.</span>
+                  </div>
+                  <div class="feature-mini">
+                    <strong data-i18n="audio.f5Title">64-Bar Waveform &amp; Speed</strong>
+                    <span data-i18n="audio.f5Desc">Interactive waveform seek bar, 0.8x–1.25x playback speed &amp; sleep timer.</span>
+                  </div>
+                  <div class="feature-mini">
+                    <strong data-i18n="audio.f6Title">Zero Telemetry · Free APK</strong>
+                    <span data-i18n="audio.f6Desc">No ads, no accounts, and direct signed Android .apk download from Peak Studio.</span>
+                  </div>
+                </div>
+
+                <div class="project-actions">
+                  <div class="download-menu-wrap" id="audio-dl-wrap">
+                    <div class="split-download">
+                      <a
+                        id="audio-primary-dl"
+                        class="btn-primary"
+                        href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v1.0.0/Peak-Audio-Android-1.0.0.apk"
+                        download="Peak-Audio-Android-1.0.0.apk"
+                      >
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.65" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                          <path d="M8 2.5v7.5M5.2 7.4L8 10.2l2.8-2.8" />
+                          <path d="M3 12.2v1a.8.8 0 0 0 .8.8h8.4a.8.8 0 0 0 .8-.8v-1" />
+                        </svg>
+                        <span data-i18n="audio.dlBtn">Download Peak Audio (.apk)</span>
+                        <span id="audio-primary-meta" class="btn-meta notranslate" translate="no">v1.0.0</span>
+                      </a>
+                      <button
+                        id="audio-dl-toggle"
+                        class="btn-split-chevron"
+                        type="button"
+                        aria-expanded="false"
+                        aria-haspopup="true"
+                        aria-controls="audio-dl-dropdown"
+                        title="More Peak Audio download options"
+                        data-i18n-title="audio.dlMoreTitle"
+                      >
+                        <svg viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round">
+                          <path d="M4.2 6.2L8 10l3.8-3.8" />
+                        </svg>
+                      </button>
+                    </div>
+
+                    <div
+                      id="audio-dl-dropdown"
+                      class="download-dropdown hidden"
+                      role="menu"
+                      aria-label="More Peak Audio download options"
+                      data-i18n-aria="audio.dlMoreTitle"
+                    >
+                      <a
+                        id="audio-apk-link"
+                        class="dropdown-item"
+                        href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v1.0.0/Peak-Audio-Android-1.0.0.apk"
+                        download="Peak-Audio-Android-1.0.0.apk"
+                        role="menuitem"
+                      >
+                        <div class="dropdown-item-main">
+                          <span class="dropdown-title" data-i18n="dl.apkTitle">Android Package (.apk)</span>
+                          <span class="dropdown-sub" data-i18n="dl.apkSubAudio">Android 8.0+ · Rust Core (arm64, armv7, x86_64)</span>
+                        </div>
+                        <span id="audio-apk-size" class="dropdown-size notranslate" translate="no">16.5 MB</span>
+                      </a>
+                      <div class="dropdown-divider"></div>
+                      <a
+                        class="dropdown-item compact"
+                        href="https://github.com/latajoncy82-svg/peak-audio/releases"
+                        target="_blank"
+                        rel="noopener noreferrer"
+                        role="menuitem"
+                      >
+                        <span class="dropdown-title" data-i18n="dl.allReleases">All releases on GitHub</span>
+                        <span class="dropdown-arrow">↗</span>
+                      </a>
+                    </div>
+                  </div>
+
+                  <a
+                    href="https://github.com/latajoncy82-svg/peak-audio"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    class="btn-outline"
+                  >
+                    <span class="notranslate" translate="no">GitHub</span>
+                    <span class="ext-arrow">↗</span>
+                  </a>
+                </div>
+              </div>
+            </div>
+          </article>
         </div>
       </div>
     </section>
@@ -932,34 +1116,41 @@
               <span data-i18n="eco.colParam">Ecosystem parameter</span>
               <span class="notranslate" translate="no">Peak Browser</span>
               <span class="notranslate" translate="no">Peak Launcher</span>
+              <span class="notranslate" translate="no">Peak Audio</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row1Key">Operating system</span>
               <span class="notranslate" translate="no">Windows 10 / 11 (64-bit)</span>
               <span class="notranslate" translate="no">Windows 10 / 11 (64-bit)</span>
+              <span class="notranslate" translate="no">Android 8.0+ (ARM64/x64)</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row2Key">Distribution format</span>
               <span data-i18n="eco.row2Val">NSIS Installer + Portable (.exe)</span>
               <span data-i18n="eco.row2Val">NSIS Installer + Portable (.exe)</span>
+              <span data-i18n="eco.row2Audio">Signed APK (.apk)</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row3Key">Visual &amp; UI system</span>
               <span data-i18n="eco.row3Browser">Blue Mountain · peak://settings</span>
               <span data-i18n="eco.row3Launcher">Peak Cinema · 6 languages</span>
+              <span data-i18n="eco.row3Audio">Peak Cinema Mobile · Rust Core</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row4Key">Flagship capabilities</span>
               <span data-i18n="eco.row4Browser">Peak Shield 148K &amp; HTTPS-First</span>
               <span data-i18n="eco.row4Launcher">Hosting .peak, 3D Skins &amp; Modrinth Pro</span>
+              <span data-i18n="eco.row4Audio">TikTok Audio, Offline Loop &amp; Playlists</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row5Key">Update channel</span>
               <span class="notranslate" translate="no">GitHub Releases</span>
               <span class="notranslate" translate="no">GitHub Releases</span>
+              <span class="notranslate" translate="no">GitHub Releases</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row6Key">Price &amp; telemetry</span>
+              <span class="eco-ok" data-i18n="eco.row6Val">Free · 0 telemetry</span>
               <span class="eco-ok" data-i18n="eco.row6Val">Free · 0 telemetry</span>
               <span class="eco-ok" data-i18n="eco.row6Val">Free · 0 telemetry</span>
             </div>
@@ -1022,6 +1213,10 @@
               <button class="release-filter-btn" type="button" data-filter="launcher">
                 <span class="notranslate" translate="no">Peak Launcher</span>
                 <span id="filter-count-launcher" class="filter-count notranslate" translate="no">(10)</span>
+              </button>
+              <button class="release-filter-btn" type="button" data-filter="audio">
+                <span class="notranslate" translate="no">Peak Audio</span>
+                <span id="filter-count-audio" class="filter-count notranslate" translate="no">(1)</span>
               </button>
             </div>
             <span id="releases-source-note" class="source-note" data-i18n="releases.loading">Loading releases…</span>
@@ -1122,6 +1317,7 @@
           <a href="https://peakbrowser.vercel.app" target="_blank" rel="noopener noreferrer" class="notranslate" translate="no">peakbrowser.vercel.app ↗</a>
           <a href="#projekt-launcher" class="notranslate" translate="no">Peak Launcher</a>
           <a href="https://latajoncy82-svg.github.io/peak-launcher/" target="_blank" rel="noopener noreferrer" data-i18n="footer.launcherSite">Peak Launcher Website ↗</a>
+          <a href="#projekt-audio" class="notranslate" translate="no">Peak Audio</a>
         </div>
 
         <div class="footer-col">
@@ -1130,6 +1326,7 @@
           <a href="https://github.com/latajoncy82-svg/peak-labs" target="_blank" rel="noopener noreferrer" data-i18n="footer.repoLabs">PEAK LABS Repo ↗</a>
           <a href="https://github.com/latajoncy82-svg/peak-browser" target="_blank" rel="noopener noreferrer" data-i18n="footer.repoBrowser">Peak Browser Repo ↗</a>
           <a href="https://github.com/latajoncy82-svg/peak-launcher" target="_blank" rel="noopener noreferrer" data-i18n="footer.repoLauncher">Peak Launcher Repo ↗</a>
+          <a href="https://github.com/latajoncy82-svg/peak-audio" target="_blank" rel="noopener noreferrer" data-i18n="footer.repoAudio">Peak Audio Repo ↗</a>
         </div>
       </div>
 

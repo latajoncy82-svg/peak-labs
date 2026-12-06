@@ -1,7 +1,8 @@
 (() => {
   const REPOS = {
     browser: 'latajoncy82-svg/peak-browser',
-    launcher: 'latajoncy82-svg/peak-launcher'
+    launcher: 'latajoncy82-svg/peak-launcher',
+    audio: 'latajoncy82-svg/peak-audio'
   };
 
   const GALLERY_SHOTS = [
@@ -67,6 +68,27 @@
       mode: 'light',
       src: './assets/launcher-light.png?v=2',
       captionKey: 'shot.launcherLight'
+    },
+    {
+      id: 'audio-player',
+      project: 'audio',
+      mode: 'player',
+      src: './assets/audio-player.png?v=1',
+      captionKey: 'shot.audioPlayer'
+    },
+    {
+      id: 'audio-tiktok',
+      project: 'audio',
+      mode: 'tiktok',
+      src: './assets/audio-tiktok.png?v=1',
+      captionKey: 'shot.audioTiktok'
+    },
+    {
+      id: 'audio-playlists',
+      project: 'audio',
+      mode: 'playlists',
+      src: './assets/audio-playlists.png?v=1',
+      captionKey: 'shot.audioPlaylists'
     }
   ];
 
@@ -125,6 +147,17 @@
       detailsHref: '#projekt-browser',
       previewSrc: './assets/browser-settings.webp?v=2',
       shotId: 'browser-settings'
+    },
+    'audio-player': {
+      product: 'audio',
+      name: 'Peak Audio · Android',
+      fallbackTag: 'v1.0.0',
+      icon: './assets/audio-icon-64.png',
+      summaryKey: 'stage.audioPlayerSummary',
+      tagKeys: ['stage.audioPlayerTag1', 'stage.audioPlayerTag2', 'stage.audioPlayerTag3'],
+      detailsHref: '#projekt-audio',
+      previewSrc: './assets/audio-player.png?v=1',
+      shotId: 'audio-player'
     }
   };
 
@@ -136,11 +169,13 @@
     showAllReleases: false,
     browserMode: 'dark',
     launcherMode: 'dark',
+    audioMode: 'player',
     lightboxIndex: 0,
     releaseRenderSeq: 0,
     products: {
       browser: [],
-      launcher: []
+      launcher: [],
+      audio: []
     },
     source: 'fallback'
   };
@@ -164,22 +199,29 @@
     stageProductSummary: document.getElementById('stage-product-summary'),
     stageTags: document.getElementById('stage-tags'),
     stageDownloadBtn: document.getElementById('stage-download-btn'),
+    stageDownloadLabel: document.getElementById('stage-download-label'),
     stageDownloadSize: document.getElementById('stage-download-size'),
+    stagePlatformBadge: document.getElementById('stage-platform-badge'),
     stageDetailsLink: document.getElementById('stage-details-link'),
 
     heroPillBrowserVer: document.getElementById('hero-pill-browser-ver'),
     heroPillLauncherVer: document.getElementById('hero-pill-launcher-ver'),
+    heroPillAudioVer: document.getElementById('hero-pill-audio-ver'),
     heroQuickBrowser: document.getElementById('hero-quick-browser'),
     heroQuickBrowserVer: document.getElementById('hero-quick-browser-ver'),
     heroQuickLauncher: document.getElementById('hero-quick-launcher'),
     heroQuickLauncherVer: document.getElementById('hero-quick-launcher-ver'),
+    heroQuickAudio: document.getElementById('hero-quick-audio'),
+    heroQuickAudioVer: document.getElementById('hero-quick-audio-ver'),
     metricReleasesCount: document.getElementById('metric-releases-count'),
 
     projectPreviewTabs: Array.from(document.querySelectorAll('.project-preview-tab')),
     browserPreviewImg: document.getElementById('browser-preview-img'),
     launcherPreviewImg: document.getElementById('launcher-preview-img'),
+    audioPreviewImg: document.getElementById('audio-preview-img'),
     browserZoomBtn: document.getElementById('browser-zoom-btn'),
     launcherZoomBtn: document.getElementById('launcher-zoom-btn'),
+    audioZoomBtn: document.getElementById('audio-zoom-btn'),
 
     browserVersionBadge: document.getElementById('browser-version-badge'),
     browserDlWrap: document.getElementById('browser-dl-wrap'),
@@ -203,10 +245,20 @@
     launcherPortableLink: document.getElementById('launcher-portable-link'),
     launcherPortableSize: document.getElementById('launcher-portable-size'),
 
+    audioVersionBadge: document.getElementById('audio-version-badge'),
+    audioDlWrap: document.getElementById('audio-dl-wrap'),
+    audioPrimaryDl: document.getElementById('audio-primary-dl'),
+    audioPrimaryMeta: document.getElementById('audio-primary-meta'),
+    audioDlToggle: document.getElementById('audio-dl-toggle'),
+    audioDlDropdown: document.getElementById('audio-dl-dropdown'),
+    audioApkLink: document.getElementById('audio-apk-link'),
+    audioApkSize: document.getElementById('audio-apk-size'),
+
     releaseFilterBtns: Array.from(document.querySelectorAll('.release-filter-btn')),
     filterCountAll: document.getElementById('filter-count-all'),
     filterCountBrowser: document.getElementById('filter-count-browser'),
     filterCountLauncher: document.getElementById('filter-count-launcher'),
+    filterCountAudio: document.getElementById('filter-count-audio'),
     releasesSourceNote: document.getElementById('releases-source-note'),
     releasesList: document.getElementById('releases-list'),
     releasesToggleWrap: document.getElementById('releases-toggle-wrap'),
@@ -293,6 +345,10 @@
       el.launcherDlDropdown.classList.add('hidden');
       el.launcherDlToggle?.setAttribute('aria-expanded', 'false');
     }
+    if (el.audioDlDropdown) {
+      el.audioDlDropdown.classList.add('hidden');
+      el.audioDlToggle?.setAttribute('aria-expanded', 'false');
+    }
   }
 
   function switchHeroStage(stageKey) {
@@ -302,7 +358,8 @@
     const productKey = meta.product;
     const latest = state.products[productKey]?.[0] || null;
     const tag = latest?.tag || meta.fallbackTag;
-    const installer = latest?.assets?.installer;
+    const primaryAsset =
+      productKey === 'audio' ? latest?.assets?.apk : latest?.assets?.installer;
 
     el.stageTabs.forEach((btn) => {
       const active = btn.dataset.stage === stageKey;
@@ -319,6 +376,15 @@
     el.stageProductSummary.textContent = tr(meta.summaryKey);
     el.stageDetailsLink.href = meta.detailsHref;
 
+    if (el.stagePlatformBadge) {
+      el.stagePlatformBadge.textContent =
+        productKey === 'audio' ? 'ANDROID 8.0+ · RUST CORE' : 'WINDOWS 10 / 11 · X64';
+    }
+    if (el.stageDownloadLabel) {
+      el.stageDownloadLabel.textContent =
+        productKey === 'audio' ? tr('hero.stageDownloadApk') : tr('hero.stageDownload');
+    }
+
     el.stageTags.replaceChildren(
       ...meta.tagKeys.map((tagKey) => {
         const span = document.createElement('span');
@@ -327,10 +393,10 @@
       })
     );
 
-    if (installer?.downloadUrl) {
-      el.stageDownloadBtn.href = installer.downloadUrl;
-      if (installer.name) el.stageDownloadBtn.setAttribute('download', installer.name);
-      el.stageDownloadSize.textContent = formatSize(installer.size);
+    if (primaryAsset?.downloadUrl) {
+      el.stageDownloadBtn.href = primaryAsset.downloadUrl;
+      if (primaryAsset.name) el.stageDownloadBtn.setAttribute('download', primaryAsset.name);
+      el.stageDownloadSize.textContent = formatSize(primaryAsset.size);
     } else {
       el.stageDownloadBtn.href = `https://github.com/${REPOS[productKey]}/releases`;
       el.stageDownloadBtn.removeAttribute('download');
@@ -350,6 +416,10 @@
       state.launcherMode = mode;
       el.launcherPreviewImg.src = shot.src;
       el.launcherPreviewImg.alt = tr(shot.captionKey);
+    } else if (projectKey === 'audio' && el.audioPreviewImg) {
+      state.audioMode = mode;
+      el.audioPreviewImg.src = shot.src;
+      el.audioPreviewImg.alt = tr(shot.captionKey);
     }
 
     el.projectPreviewTabs
@@ -477,11 +547,13 @@
   function updateCountsDisplay() {
     const browserCount = state.products.browser.length;
     const launcherCount = state.products.launcher.length;
-    const totalCount = browserCount + launcherCount;
+    const audioCount = state.products.audio.length;
+    const totalCount = browserCount + launcherCount + audioCount;
 
     if (el.filterCountAll) el.filterCountAll.textContent = `(${totalCount})`;
     if (el.filterCountBrowser) el.filterCountBrowser.textContent = `(${browserCount})`;
     if (el.filterCountLauncher) el.filterCountLauncher.textContent = `(${launcherCount})`;
+    if (el.filterCountAudio) el.filterCountAudio.textContent = `(${audioCount})`;
 
     if (totalCount > 0 && el.metricReleasesCount) {
       el.metricReleasesCount.dataset.count = String(totalCount);
@@ -493,13 +565,17 @@
     const latest = state.products[productKey]?.[0];
     if (!latest) return;
 
-    const tag = latest.tag || (productKey === 'browser' ? 'v1.2.1' : 'v1.5.1');
+    const tag =
+      latest.tag ||
+      (productKey === 'browser' ? 'v1.2.1' : productKey === 'audio' ? 'v1.0.0' : 'v1.5.1');
     const installer = latest.assets?.installer;
     const portable = latest.assets?.portable;
+    const apk = latest.assets?.apk;
     const fallbackUrl = latest.htmlUrl || `https://github.com/${REPOS[productKey]}/releases`;
 
     const installerUrl = installer?.downloadUrl || fallbackUrl;
     const portableUrl = portable?.downloadUrl || fallbackUrl;
+    const apkUrl = apk?.downloadUrl || fallbackUrl;
 
     if (productKey === 'browser') {
       if (el.heroPillBrowserVer) el.heroPillBrowserVer.textContent = tag;
@@ -537,6 +613,29 @@
       el.launcherPortableLink.href = portableUrl;
       if (portable?.name) el.launcherPortableLink.setAttribute('download', portable.name);
       el.launcherPortableSize.textContent = formatSize(portable?.size);
+    } else if (productKey === 'audio') {
+      if (el.heroPillAudioVer) el.heroPillAudioVer.textContent = tag;
+      if (el.heroQuickAudio) {
+        el.heroQuickAudio.href = apkUrl;
+        if (apk?.name) el.heroQuickAudio.setAttribute('download', apk.name);
+      }
+      if (el.heroQuickAudioVer) el.heroQuickAudioVer.textContent = tag;
+
+      if (el.audioVersionBadge) el.audioVersionBadge.textContent = tag;
+      if (el.audioPrimaryDl) {
+        el.audioPrimaryDl.href = apkUrl;
+        if (apk?.name) el.audioPrimaryDl.setAttribute('download', apk.name);
+      }
+      if (el.audioPrimaryMeta) {
+        el.audioPrimaryMeta.textContent = apk?.size ? `${tag} · ${formatSize(apk.size)}` : tag;
+      }
+      if (el.audioApkLink) {
+        el.audioApkLink.href = apkUrl;
+        if (apk?.name) el.audioApkLink.setAttribute('download', apk.name);
+      }
+      if (el.audioApkSize) {
+        el.audioApkSize.textContent = apk?.size ? formatSize(apk.size) : 'Android APK';
+      }
     }
   }
 
@@ -632,6 +731,22 @@
 
       const installer = rel.assets?.installer;
       const portable = rel.assets?.portable;
+      const apk = rel.assets?.apk;
+
+      if (apk?.downloadUrl) {
+        const link = document.createElement('a');
+        link.className = 'dl-chip primary';
+        link.href = apk.downloadUrl;
+        if (apk.name) link.setAttribute('download', apk.name);
+        const label = document.createElement('span');
+        label.textContent = tr('releases.dlApk');
+        const size = document.createElement('span');
+        size.className = 'dl-chip-size notranslate';
+        size.setAttribute('translate', 'no');
+        size.textContent = formatSize(apk.size);
+        link.append(label, size);
+        downloadsRow.appendChild(link);
+      }
 
       if (installer?.downloadUrl) {
         const link = document.createElement('a');
@@ -684,6 +799,7 @@
     const combined = [];
     const latestBrowserTag = state.products.browser[0]?.tag;
     const latestLauncherTag = state.products.launcher[0]?.tag;
+    const latestAudioTag = state.products.audio[0]?.tag;
 
     updateCountsDisplay();
 
@@ -705,6 +821,17 @@
           productKey: 'launcher',
           productLabel: 'Peak Launcher',
           isLatestForProduct: rel.tag === latestLauncherTag
+        });
+      });
+    }
+
+    if (state.activeFilter === 'all' || state.activeFilter === 'audio') {
+      state.products.audio.forEach((rel) => {
+        combined.push({
+          ...rel,
+          productKey: 'audio',
+          productLabel: 'Peak Audio',
+          isLatestForProduct: rel.tag === latestAudioTag
         });
       });
     }
@@ -807,6 +934,7 @@
       exeAssets.find((a) => !/portable/i.test(a.name)) ||
       null;
     const portable = exeAssets.find((a) => /portable/i.test(a.name)) || null;
+    const apk = rawAssets.find((a) => /\.apk$/i.test(a.name)) || null;
 
     return {
       tag: release.tag_name,
@@ -820,6 +948,7 @@
       assets: {
         installer,
         portable,
+        apk,
         all: rawAssets
       }
     };
@@ -856,8 +985,12 @@
           if (json?.products) {
             state.products.browser = json.products.browser?.releases || [];
             state.products.launcher = json.products.launcher?.releases || [];
+            state.products.audio = json.products.audio?.releases || [];
             state.source = json.source || 'github';
-            loaded = state.products.browser.length > 0 || state.products.launcher.length > 0;
+            loaded =
+              state.products.browser.length > 0 ||
+              state.products.launcher.length > 0 ||
+              state.products.audio.length > 0;
           }
         }
       } catch {
@@ -872,6 +1005,7 @@
           const json = await localRes.json();
           state.products.browser = Array.isArray(json.browser) ? json.browser : [];
           state.products.launcher = Array.isArray(json.launcher) ? json.launcher : [];
+          state.products.audio = Array.isArray(json.audio) ? json.audio : [];
           state.source = 'fallback';
           loaded = true;
         }
@@ -881,19 +1015,22 @@
     }
 
     if (!isLocalhostOrFile() && state.source !== 'github') {
-      const [ghBrowser, ghLauncher] = await Promise.all([
+      const [ghBrowser, ghLauncher, ghAudio] = await Promise.all([
         fetchGithubDirect(REPOS.browser),
-        fetchGithubDirect(REPOS.launcher)
+        fetchGithubDirect(REPOS.launcher),
+        fetchGithubDirect(REPOS.audio)
       ]);
-      if (ghBrowser || ghLauncher) {
+      if (ghBrowser || ghLauncher || ghAudio) {
         if (ghBrowser) state.products.browser = ghBrowser;
         if (ghLauncher) state.products.launcher = ghLauncher;
+        if (ghAudio) state.products.audio = ghAudio;
         state.source = 'github';
       }
     }
 
     applyProductDownloadData('browser');
     applyProductDownloadData('launcher');
+    applyProductDownloadData('audio');
     switchHeroStage(state.activeStage);
     renderReleasesList();
   }
@@ -902,10 +1039,15 @@
     switchHeroStage(state.activeStage);
     switchProjectPreview('browser', state.browserMode);
     switchProjectPreview('launcher', state.launcherMode);
+    switchProjectPreview('audio', state.audioMode);
     if (!el.lightboxModal.classList.contains('hidden')) {
       renderLightboxSlide();
     }
-    if (state.products.browser.length > 0 || state.products.launcher.length > 0) {
+    if (
+      state.products.browser.length > 0 ||
+      state.products.launcher.length > 0 ||
+      state.products.audio.length > 0
+    ) {
       renderReleasesList();
     }
   }
@@ -948,6 +1090,10 @@
       openLightboxByShotId(`launcher-${state.launcherMode}`);
     });
 
+    el.audioZoomBtn?.addEventListener('click', () => {
+      openLightboxByShotId(`audio-${state.audioMode}`);
+    });
+
     el.browserDlToggle?.addEventListener('click', (e) => {
       e.stopPropagation();
       const willOpen = el.browserDlDropdown.classList.contains('hidden');
@@ -962,6 +1108,14 @@
       closeAllDropdowns();
       el.launcherDlDropdown.classList.toggle('hidden', !willOpen);
       el.launcherDlToggle.setAttribute('aria-expanded', String(willOpen));
+    });
+
+    el.audioDlToggle?.addEventListener('click', (e) => {
+      e.stopPropagation();
+      const willOpen = el.audioDlDropdown.classList.contains('hidden');
+      closeAllDropdowns();
+      el.audioDlDropdown.classList.toggle('hidden', !willOpen);
+      el.audioDlToggle.setAttribute('aria-expanded', String(willOpen));
     });
 
     el.releaseFilterBtns.forEach((btn) => {
@@ -986,7 +1140,8 @@
     document.addEventListener('click', (e) => {
       const insideBrowser = el.browserDlWrap?.contains(e.target);
       const insideLauncher = el.launcherDlWrap?.contains(e.target);
-      if (!insideBrowser && !insideLauncher) {
+      const insideAudio = el.audioDlWrap?.contains(e.target);
+      if (!insideBrowser && !insideLauncher && !insideAudio) {
         closeAllDropdowns();
       }
     });

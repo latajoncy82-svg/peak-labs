@@ -2,7 +2,8 @@ const fallbackReleases = require('../data/releases.json');
 
 const REPOS = {
   browser: 'latajoncy82-svg/peak-browser',
-  launcher: 'latajoncy82-svg/peak-launcher'
+  launcher: 'latajoncy82-svg/peak-launcher',
+  audio: 'latajoncy82-svg/peak-audio'
 };
 
 function normalizeAsset(asset) {
@@ -22,6 +23,7 @@ function mapGithubRelease(repo, release) {
     exeAssets.find((a) => !/portable/i.test(a.name)) ||
     null;
   const portable = exeAssets.find((a) => /portable/i.test(a.name)) || null;
+  const apk = rawAssets.find((a) => /\.apk$/i.test(a.name)) || null;
 
   return {
     tag: release.tag_name,
@@ -35,6 +37,7 @@ function mapGithubRelease(repo, release) {
     assets: {
       installer,
       portable,
+      apk,
       all: rawAssets
     }
   };
@@ -80,12 +83,13 @@ module.exports = async function handler(_req, res) {
   res.setHeader('Content-Type', 'application/json; charset=utf-8');
   res.setHeader('Cache-Control', 'public, s-maxage=120, stale-while-revalidate=600');
 
-  const [browserReleases, launcherReleases] = await Promise.all([
+  const [browserReleases, launcherReleases, audioReleases] = await Promise.all([
     fetchRepoReleases(REPOS.browser),
-    fetchRepoReleases(REPOS.launcher)
+    fetchRepoReleases(REPOS.launcher),
+    fetchRepoReleases(REPOS.audio)
   ]);
 
-  const anyLive = Boolean(browserReleases || launcherReleases);
+  const anyLive = Boolean(browserReleases || launcherReleases || audioReleases);
 
   res.status(200).json({
     source: anyLive ? 'github' : 'fallback',
@@ -100,6 +104,11 @@ module.exports = async function handler(_req, res) {
         repo: REPOS.launcher,
         source: launcherReleases ? 'github' : 'fallback',
         releases: launcherReleases || fallbackReleases.launcher || []
+      },
+      audio: {
+        repo: REPOS.audio,
+        source: audioReleases ? 'github' : 'fallback',
+        releases: audioReleases || fallbackReleases.audio || []
       }
     }
   });
