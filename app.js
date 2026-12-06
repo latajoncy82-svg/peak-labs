@@ -73,14 +73,14 @@
       id: 'audio-player',
       project: 'audio',
       mode: 'player',
-      src: './assets/audio-player.png?v=1',
+      src: './assets/audio-player.png?v=2',
       captionKey: 'shot.audioPlayer'
     },
     {
       id: 'audio-tiktok',
       project: 'audio',
       mode: 'tiktok',
-      src: './assets/audio-tiktok.png?v=1',
+      src: './assets/audio-tiktok.png?v=2',
       captionKey: 'shot.audioTiktok'
     },
     {
@@ -151,12 +151,12 @@
     'audio-player': {
       product: 'audio',
       name: 'Peak Audio · Android',
-      fallbackTag: 'v1.0.0',
+      fallbackTag: 'v1.1.0',
       icon: './assets/audio-icon-64.png',
       summaryKey: 'stage.audioPlayerSummary',
       tagKeys: ['stage.audioPlayerTag1', 'stage.audioPlayerTag2', 'stage.audioPlayerTag3'],
       detailsHref: '#projekt-audio',
-      previewSrc: './assets/audio-player.png?v=1',
+      previewSrc: './assets/audio-player.png?v=2',
       shotId: 'audio-player'
     }
   };
@@ -567,7 +567,7 @@
 
     const tag =
       latest.tag ||
-      (productKey === 'browser' ? 'v1.2.1' : productKey === 'audio' ? 'v1.0.0' : 'v1.5.1');
+      (productKey === 'browser' ? 'v1.2.1' : productKey === 'audio' ? 'v1.1.0' : 'v1.5.1');
     const installer = latest.assets?.installer;
     const portable = latest.assets?.portable;
     const apk = latest.assets?.apk;

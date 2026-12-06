@@ -635,6 +635,38 @@
   ],
   "audio": [
     {
+      "tag": "v1.1.0",
+      "name": "Peak Audio 1.1.0 — Instagram, YT Shorts, Full Edit Video, Cover Picker & Home Widgets",
+      "publishedAt": "2026-12-06T12:44:35Z",
+      "body": "### What's new in v1.1.0\n- **Multi-Platform Offline Downloader**: paste links or share directly from **TikTok**, **Instagram Reels**, and **YouTube Shorts** (`tiktok.com`, `instagram.com/reel/`, `youtube.com/shorts/`).\n- **Low-Quality Edit Video With Sound**: optionally save a lightweight MP4 edit clip alongside offline audio (automatically muxed via `MediaMuxer` for YouTube Shorts).\n- **Full Edit / Cover Toggle + Cover Frame Picker**: switch between looped full edit video and static cover inside Now Playing or Settings, and scrub any frame from the edit timeline to set as custom cover art.\n- **2 Native Android Home Screen Widgets**: 4×2 Player Card and 4×1 Mini Bar with cover art, loop mode switcher, Play/Pause/Next/Prev controls, and 1-tap pinning from Settings.\n- **Refreshed Peak Cinema GUI**: subtle aurora backdrop, animated equalizer on active tracks, and platform filters in Library.",
+      "locales": {
+        "pl": {
+          "name": "Peak Audio 1.1.0 — Instagram, YT Shorts, Edity wideo, Okładki i Widżety",
+          "body": "### Co się zmieniło w wersji 1.1.0\n- **Pobieranie z TikToka, Instagrama (Reels) i YouTube Shorts**: obsługa linków i bezpośredniego udostępniania z 3 platform.\n- **Edity w niskiej jakości z dźwiękiem**: opcjonalny zapis lekkiego wideo MP4 z dźwiękiem (automatycznie łączone przez `MediaMuxer` dla YouTube Shorts).\n- **Tryb Cały edit / Okładka + Wybór klatki okładki**: przełącznik w odtwarzaczu i w Ustawieniach oraz wybór dowolnej klatki z editu jako własnej okładki.\n- **2 widżety na ekran główny Androida**: karta 4×2 oraz pasek mini 4×1 z okładką, sterowaniem i pętlą.\n- **Odświeżone GUI Peak Cinema**: zorza w tle, animowany korektor na aktywnym utworze i filtry platform w Bibliotece."
+        }
+      },
+      "htmlUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/tag/v1.1.0",
+      "prerelease": false,
+      "assets": {
+        "installer": null,
+        "portable": null,
+        "apk": {
+          "name": "Peak-Audio-Android-1.1.0.apk",
+          "size": 18123071,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v1.1.0/Peak-Audio-Android-1.1.0.apk",
+          "downloadCount": 0
+        },
+        "all": [
+          {
+            "name": "Peak-Audio-Android-1.1.0.apk",
+            "size": 18123071,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v1.1.0/Peak-Audio-Android-1.1.0.apk",
+            "downloadCount": 0
+          }
+        ]
+      }
+    },
+    {
       "tag": "v1.0.0",
       "name": "Peak Audio 1.0.0 — Offline TikTok Audio, Background Loop & Rust Core",
       "publishedAt": "2026-12-06T12:13:37Z",
