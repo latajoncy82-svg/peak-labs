@@ -635,6 +635,60 @@
   ],
   "audio": [
     {
+      "tag": "v2.0.0",
+      "name": "Peak Audio 2.0.0 — Windows PC Desktop App, Gmail Accounts & Supabase Cloud Sync",
+      "publishedAt": "2026-12-07T17:16:00Z",
+      "body": "### What's new in v2.0.0\n- **Peak Audio for Windows PC (`.exe` Installer & Portable)**: full native Windows Desktop edition in the Peak Cinema style with offline TikTok/Instagram/YT Shorts downloader, local import, 64-bar interactive Canvas waveform, loop playback, and speed control.\n- **Gmail Accounts & Supabase Cloud Sync (Android ↔ PC)**: sign in with your Gmail (Password, 1-tap Gmail OTP code, or Google OAuth) on both your phone and PC to automatically sync your songs, album covers, and playlists via Supabase Postgres (RLS) and Private Storage.\n- **In-Place Android Upgrade**: signed with the same release key so updating from `v1.x` preserves all your existing offline tracks and playlists.",
+      "locales": {
+        "pl": {
+          "name": "Peak Audio 2.0.0 — Wersja na PC (Windows), konta Gmail i synchronizacja Supabase",
+          "body": "### Co się zmieniło w wersji 2.0.0\n- **Peak Audio na komputer PC (Instalator Windows + Portable `.exe`)**: pełna aplikacja desktopowa w stylu Peak Cinema z pobieraniem z TikToka, Instagrama i YT Shorts, importem lokalnym, interaktywną 64-słupkową falą dźwiękową i pętlą odtwarzania.\n- **Konta Gmail i synchronizacja Supabase (Telefon ↔ PC)**: zaloguj się tym samym Gmailem (hasłem, jednorazowym kodem OTP na maila lub przez Google) na telefonie i na komputerze, aby automatycznie synchronizować wszystkie utwory, okładki i playlisty w chmurze.\n- **Bezpieczna aktualizacja na Androidzie**: podpisana tym samym kluczem — po instalacji zachowasz wszystkie dotychczasowe utwory i playlisty."
+        }
+      },
+      "htmlUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/tag/v2.0.0",
+      "prerelease": false,
+      "assets": {
+        "installer": {
+          "name": "Peak-Audio-Setup-2.0.0.exe",
+          "size": 85749395,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Setup-2.0.0.exe",
+          "downloadCount": 0
+        },
+        "portable": {
+          "name": "Peak-Audio-Portable-2.0.0.exe",
+          "size": 85498220,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Portable-2.0.0.exe",
+          "downloadCount": 0
+        },
+        "apk": {
+          "name": "Peak-Audio-Android-2.0.0.apk",
+          "size": 18269427,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Android-2.0.0.apk",
+          "downloadCount": 0
+        },
+        "all": [
+          {
+            "name": "Peak-Audio-Android-2.0.0.apk",
+            "size": 18269427,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Android-2.0.0.apk",
+            "downloadCount": 0
+          },
+          {
+            "name": "Peak-Audio-Setup-2.0.0.exe",
+            "size": 85749395,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Setup-2.0.0.exe",
+            "downloadCount": 0
+          },
+          {
+            "name": "Peak-Audio-Portable-2.0.0.exe",
+            "size": 85498220,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Portable-2.0.0.exe",
+            "downloadCount": 0
+          }
+        ]
+      }
+    },
+    {
       "tag": "v1.3.1",
       "name": "Peak Audio 1.3.1 — Photo+Audio Posts Fix (TikTok Slideshows & Instagram Photos)",
       "publishedAt": "2026-12-06T13:46:00Z",

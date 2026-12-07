@@ -70,6 +70,13 @@
       captionKey: 'shot.launcherLight'
     },
     {
+      id: 'audio-desktop',
+      project: 'audio',
+      mode: 'desktop',
+      src: './assets/audio-desktop.png?v=1',
+      captionKey: 'shot.audioDesktop'
+    },
+    {
       id: 'audio-player',
       project: 'audio',
       mode: 'player',
@@ -253,6 +260,10 @@
     audioDlDropdown: document.getElementById('audio-dl-dropdown'),
     audioApkLink: document.getElementById('audio-apk-link'),
     audioApkSize: document.getElementById('audio-apk-size'),
+    audioSetupLink: document.getElementById('audio-setup-link'),
+    audioSetupSize: document.getElementById('audio-setup-size'),
+    audioPortableLink: document.getElementById('audio-portable-link'),
+    audioPortableSize: document.getElementById('audio-portable-size'),
 
     releaseFilterBtns: Array.from(document.querySelectorAll('.release-filter-btn')),
     filterCountAll: document.getElementById('filter-count-all'),
@@ -635,6 +646,20 @@
       }
       if (el.audioApkSize) {
         el.audioApkSize.textContent = apk?.size ? formatSize(apk.size) : 'Android APK';
+      }
+      if (el.audioSetupLink) {
+        el.audioSetupLink.href = installerUrl;
+        if (installer?.name) el.audioSetupLink.setAttribute('download', installer.name);
+      }
+      if (el.audioSetupSize) {
+        el.audioSetupSize.textContent = installer?.size ? formatSize(installer.size) : 'Windows .exe';
+      }
+      if (el.audioPortableLink) {
+        el.audioPortableLink.href = portableUrl;
+        if (portable?.name) el.audioPortableLink.setAttribute('download', portable.name);
+      }
+      if (el.audioPortableSize) {
+        el.audioPortableSize.textContent = portable?.size ? formatSize(portable.size) : 'Portable .exe';
       }
     }
   }

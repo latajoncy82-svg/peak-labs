@@ -945,23 +945,24 @@
                 <div>
                   <div class="project-badges">
                     <span class="project-num" data-i18n="audio.num">PROJECT 03</span>
-                    <span class="project-cat" data-i18n="audio.cat">Android Offline Audio</span>
-                    <span id="audio-version-badge" class="mono-badge notranslate" translate="no">v1.2.0</span>
+                    <span class="project-cat" data-i18n="audio.cat">Android &amp; PC Cloud Audio</span>
+                    <span id="audio-version-badge" class="mono-badge notranslate" translate="no">v2.0.0</span>
                   </div>
                   <h3 class="notranslate" translate="no">Peak Audio</h3>
                 </div>
               </div>
               <p class="project-summary" data-i18n="audio.summary">
-                Fast Android music player powered by a compiled <strong class="notranslate" translate="no">Rust Core</strong> — download audio &amp; low-quality edits from TikTok, Instagram Reels &amp; YT Shorts offline, pick cover frames, loop with screen off, and use Home Widgets.
+                Cross-platform music app for <strong class="notranslate" translate="no">Windows PC</strong> and <strong class="notranslate" translate="no">Android (Rust Core)</strong> — download offline from TikTok, Instagram &amp; YT Shorts, sign in with Gmail via <strong class="notranslate" translate="no">Supabase</strong>, and listen to your phone library on PC.
               </p>
             </div>
 
             <div class="project-body">
               <div class="project-gallery">
                 <div class="gallery-bar">
-                  <span class="gallery-caption" data-i18n="audio.galleryCaption">Peak Audio mobile preview</span>
+                  <span class="gallery-caption" data-i18n="audio.galleryCaption">Peak Audio Desktop &amp; Mobile</span>
                   <div class="gallery-tabs" role="group" aria-label="Peak Audio views" data-i18n-aria="audio.viewsAria">
-                    <button class="project-preview-tab active" type="button" data-project="audio" data-preview="player" data-i18n="audio.tabPlayer">Player &amp; Loop</button>
+                    <button class="project-preview-tab active" type="button" data-project="audio" data-preview="desktop" data-i18n="audio.tabDesktop">Desktop PC</button>
+                    <button class="project-preview-tab" type="button" data-project="audio" data-preview="player" data-i18n="audio.tabPlayer">Player &amp; Loop</button>
                     <button class="project-preview-tab" type="button" data-project="audio" data-preview="tiktok" data-i18n="audio.tabTiktok">TikTok Downloader</button>
                     <button class="project-preview-tab" type="button" data-project="audio" data-preview="playlists" data-i18n="audio.tabPlaylists">Offline Playlists</button>
                   </div>
@@ -969,8 +970,8 @@
                 <div class="gallery-frame">
                   <img
                     id="audio-preview-img"
-                    src="./assets/audio-player.png?v=2"
-                    alt="Peak Audio — Offline Loop Player (Screen-Off Media3)"
+                    src="./assets/audio-desktop.png?v=1"
+                    alt="Peak Audio — Desktop Windows PC &amp; Supabase Gmail Sync"
                     class="gallery-img"
                   />
                   <button
@@ -1013,8 +1014,8 @@
                     <span data-i18n="audio.f5Desc">Interactive waveform seek bar, 0.8x–1.25x playback speed &amp; sleep timer.</span>
                   </div>
                   <div class="feature-mini">
-                    <strong data-i18n="audio.f6Title">Auto-Updates &amp; Zero Telemetry</strong>
-                    <span data-i18n="audio.f6Desc">Built-in in-app updater, no ads, no accounts, and signed .apk from Peak Studio.</span>
+                    <strong data-i18n="audio.f6Title">Gmail Accounts &amp; Supabase Sync</strong>
+                    <span data-i18n="audio.f6Desc">Sign in with Gmail on Android &amp; Windows PC to sync songs, covers, and playlists across devices.</span>
                   </div>
                 </div>
 
@@ -1060,15 +1061,41 @@
                       <a
                         id="audio-apk-link"
                         class="dropdown-item"
-                        href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v1.2.0/Peak-Audio-Android-1.2.0.apk"
-                        download="Peak-Audio-Android-1.2.0.apk"
+                        href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Android-2.0.0.apk"
+                        download="Peak-Audio-Android-2.0.0.apk"
                         role="menuitem"
                       >
                         <div class="dropdown-item-main">
                           <span class="dropdown-title" data-i18n="dl.apkTitle">Android Package (.apk)</span>
                           <span class="dropdown-sub" data-i18n="dl.apkSubAudio">Android 8.0+ · Rust Core (arm64, armv7, x86_64)</span>
                         </div>
-                        <span id="audio-apk-size" class="dropdown-size notranslate" translate="no">17.3 MB</span>
+                        <span id="audio-apk-size" class="dropdown-size notranslate" translate="no">18.3 MB</span>
+                      </a>
+                      <a
+                        id="audio-setup-link"
+                        class="dropdown-item"
+                        href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Setup-2.0.0.exe"
+                        download="Peak-Audio-Setup-2.0.0.exe"
+                        role="menuitem"
+                      >
+                        <div class="dropdown-item-main">
+                          <span class="dropdown-title" data-i18n="dl.setupTitle">Windows Installer (.exe)</span>
+                          <span class="dropdown-sub" data-i18n="dl.setupSubAudio">PC Desktop · Supabase Gmail Sync</span>
+                        </div>
+                        <span id="audio-setup-size" class="dropdown-size notranslate" translate="no">Windows .exe</span>
+                      </a>
+                      <a
+                        id="audio-portable-link"
+                        class="dropdown-item"
+                        href="https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.0/Peak-Audio-Portable-2.0.0.exe"
+                        download="Peak-Audio-Portable-2.0.0.exe"
+                        role="menuitem"
+                      >
+                        <div class="dropdown-item-main">
+                          <span class="dropdown-title" data-i18n="dl.portableTitle">Portable Edition (.exe)</span>
+                          <span class="dropdown-sub" data-i18n="dl.portableSub">No installation · runs immediately on launch</span>
+                        </div>
+                        <span id="audio-portable-size" class="dropdown-size notranslate" translate="no">Portable .exe</span>
                       </a>
                       <div class="dropdown-divider"></div>
                       <a
@@ -1122,13 +1149,13 @@
               <span class="eco-key" data-i18n="eco.row1Key">Operating system</span>
               <span class="notranslate" translate="no">Windows 10 / 11 (64-bit)</span>
               <span class="notranslate" translate="no">Windows 10 / 11 (64-bit)</span>
-              <span class="notranslate" translate="no">Android 8.0+ (ARM64/x64)</span>
+              <span class="notranslate" translate="no">Android 8.0+ · Windows 10/11</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row2Key">Distribution format</span>
               <span data-i18n="eco.row2Val">NSIS Installer + Portable (.exe)</span>
               <span data-i18n="eco.row2Val">NSIS Installer + Portable (.exe)</span>
-              <span data-i18n="eco.row2Audio">Signed APK (.apk)</span>
+              <span data-i18n="eco.row2Audio">Signed APK + PC (.exe)</span>
             </div>
             <div class="eco-row">
               <span class="eco-key" data-i18n="eco.row3Key">Visual &amp; UI system</span>
