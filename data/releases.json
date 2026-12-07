@@ -635,6 +635,60 @@
   ],
   "audio": [
     {
+      "tag": "v2.0.1",
+      "name": "Peak Audio 2.0.1 — Windows PC & Android Sync Polish",
+      "publishedAt": "2026-12-07T17:44:00Z",
+      "body": "### What's new in v2.0.1\n- **Peak Audio for Windows PC (`.exe` Installer & Portable)**: proper Windows executable branding (`Peak Audio · PEAK LABS`), taskbar pinning (`AppUserModelID`), single-instance lock, and persistent Gmail/OTP login inputs.\n- **Unified Gmail & OTP Auth**: clearer Polish error messages and removal of inactive OAuth buttons on both Windows PC and Android.\n- **Instant Web PC Player**: listen to your synced phone library directly at `/audio/` without installing anything.",
+      "locales": {
+        "pl": {
+          "name": "Peak Audio 2.0.1 — Wersja PC Windows, Web PC i synchronizacja Gmail",
+          "body": "### Co się zmieniło w wersji 2.0.1\n- **Peak Audio na PC (Instalator Windows `.exe` i Portable)**: pełne metadane pliku Windows (`Peak Audio · PEAK LABS`), ikona na pasku zadań, blokada duplikatu okna oraz płynne logowanie Gmail/OTP.\n- **Jednolite logowanie Gmail i OTP**: czytelne komunikaty i usunięte nieaktywne przyciski OAuth zarówno na PC, jak i na Androidzie.\n- **Błyskawiczny odtwarzacz Web PC**: słuchaj utworów z telefonu w przeglądarce pod `/audio/` lub zainstaluj program `.exe`."
+        }
+      },
+      "htmlUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/tag/v2.0.1",
+      "prerelease": false,
+      "assets": {
+        "installer": {
+          "name": "Peak-Audio-Setup-2.0.1.exe",
+          "size": 85839587,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.1/Peak-Audio-Setup-2.0.1.exe",
+          "downloadCount": 0
+        },
+        "portable": {
+          "name": "Peak-Audio-Portable-2.0.1.exe",
+          "size": 85588448,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.1/Peak-Audio-Portable-2.0.1.exe",
+          "downloadCount": 0
+        },
+        "apk": {
+          "name": "Peak-Audio-Android-2.0.1.apk",
+          "size": 18303862,
+          "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.1/Peak-Audio-Android-2.0.1.apk",
+          "downloadCount": 0
+        },
+        "all": [
+          {
+            "name": "Peak-Audio-Setup-2.0.1.exe",
+            "size": 85839587,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.1/Peak-Audio-Setup-2.0.1.exe",
+            "downloadCount": 0
+          },
+          {
+            "name": "Peak-Audio-Portable-2.0.1.exe",
+            "size": 85588448,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.1/Peak-Audio-Portable-2.0.1.exe",
+            "downloadCount": 0
+          },
+          {
+            "name": "Peak-Audio-Android-2.0.1.apk",
+            "size": 18303862,
+            "downloadUrl": "https://github.com/latajoncy82-svg/peak-audio/releases/download/v2.0.1/Peak-Audio-Android-2.0.1.apk",
+            "downloadCount": 0
+          }
+        ]
+      }
+    },
+    {
       "tag": "v2.0.0",
       "name": "Peak Audio 2.0.0 — Windows PC Desktop App, Gmail Accounts & Supabase Cloud Sync",
       "publishedAt": "2026-12-07T17:16:00Z",

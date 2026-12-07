@@ -157,14 +157,14 @@
     },
     'audio-player': {
       product: 'audio',
-      name: 'Peak Audio · Android',
-      fallbackTag: 'v1.2.0',
+      name: 'Peak Audio · Windows PC & Android',
+      fallbackTag: 'v2.0.1',
       icon: './assets/audio-icon-64.png',
       summaryKey: 'stage.audioPlayerSummary',
       tagKeys: ['stage.audioPlayerTag1', 'stage.audioPlayerTag2', 'stage.audioPlayerTag3'],
       detailsHref: '#projekt-audio',
-      previewSrc: './assets/audio-player.png?v=2',
-      shotId: 'audio-player'
+      previewSrc: './assets/audio-desktop.png?v=1',
+      shotId: 'audio-desktop'
     }
   };
 
@@ -176,7 +176,7 @@
     showAllReleases: false,
     browserMode: 'dark',
     launcherMode: 'dark',
-    audioMode: 'player',
+    audioMode: 'desktop',
     lightboxIndex: 0,
     releaseRenderSeq: 0,
     products: {
@@ -220,6 +220,9 @@
     heroQuickLauncherVer: document.getElementById('hero-quick-launcher-ver'),
     heroQuickAudio: document.getElementById('hero-quick-audio'),
     heroQuickAudioVer: document.getElementById('hero-quick-audio-ver'),
+    heroQuickAudioApk: document.getElementById('hero-quick-audio-apk'),
+    heroQuickAudioApkVer: document.getElementById('hero-quick-audio-apk-ver'),
+    audioAndroidBtn: document.getElementById('audio-android-btn'),
     metricReleasesCount: document.getElementById('metric-releases-count'),
 
     projectPreviewTabs: Array.from(document.querySelectorAll('.project-preview-tab')),
@@ -369,8 +372,7 @@
     const productKey = meta.product;
     const latest = state.products[productKey]?.[0] || null;
     const tag = latest?.tag || meta.fallbackTag;
-    const primaryAsset =
-      productKey === 'audio' ? latest?.assets?.apk : latest?.assets?.installer;
+    const primaryAsset = latest?.assets?.installer || latest?.assets?.apk;
 
     el.stageTabs.forEach((btn) => {
       const active = btn.dataset.stage === stageKey;
@@ -389,11 +391,10 @@
 
     if (el.stagePlatformBadge) {
       el.stagePlatformBadge.textContent =
-        productKey === 'audio' ? 'ANDROID 8.0+ · RUST CORE' : 'WINDOWS 10 / 11 · X64';
+        productKey === 'audio' ? 'WINDOWS 10/11 · ANDROID · WEB' : 'WINDOWS 10 / 11 · X64';
     }
     if (el.stageDownloadLabel) {
-      el.stageDownloadLabel.textContent =
-        productKey === 'audio' ? tr('hero.stageDownloadApk') : tr('hero.stageDownload');
+      el.stageDownloadLabel.textContent = tr('hero.stageDownload');
     }
 
     el.stageTags.replaceChildren(
@@ -625,20 +626,31 @@
       if (portable?.name) el.launcherPortableLink.setAttribute('download', portable.name);
       el.launcherPortableSize.textContent = formatSize(portable?.size);
     } else if (productKey === 'audio') {
+      const primaryAudio = installer || apk;
+      const primaryAudioUrl = primaryAudio?.downloadUrl || fallbackUrl;
       if (el.heroPillAudioVer) el.heroPillAudioVer.textContent = tag;
       if (el.heroQuickAudio) {
-        el.heroQuickAudio.href = apkUrl;
-        if (apk?.name) el.heroQuickAudio.setAttribute('download', apk.name);
+        el.heroQuickAudio.href = primaryAudioUrl;
+        if (primaryAudio?.name) el.heroQuickAudio.setAttribute('download', primaryAudio.name);
       }
       if (el.heroQuickAudioVer) el.heroQuickAudioVer.textContent = tag;
+      if (el.heroQuickAudioApk) {
+        el.heroQuickAudioApk.href = apkUrl;
+        if (apk?.name) el.heroQuickAudioApk.setAttribute('download', apk.name);
+      }
+      if (el.heroQuickAudioApkVer) el.heroQuickAudioApkVer.textContent = tag;
 
       if (el.audioVersionBadge) el.audioVersionBadge.textContent = tag;
       if (el.audioPrimaryDl) {
-        el.audioPrimaryDl.href = apkUrl;
-        if (apk?.name) el.audioPrimaryDl.setAttribute('download', apk.name);
+        el.audioPrimaryDl.href = primaryAudioUrl;
+        if (primaryAudio?.name) el.audioPrimaryDl.setAttribute('download', primaryAudio.name);
       }
       if (el.audioPrimaryMeta) {
-        el.audioPrimaryMeta.textContent = apk?.size ? `${tag} · ${formatSize(apk.size)}` : tag;
+        el.audioPrimaryMeta.textContent = primaryAudio?.size ? `${tag} · ${formatSize(primaryAudio.size)}` : tag;
+      }
+      if (el.audioAndroidBtn) {
+        el.audioAndroidBtn.href = apkUrl;
+        if (apk?.name) el.audioAndroidBtn.setAttribute('download', apk.name);
       }
       if (el.audioApkLink) {
         el.audioApkLink.href = apkUrl;
@@ -758,21 +770,6 @@
       const portable = rel.assets?.portable;
       const apk = rel.assets?.apk;
 
-      if (apk?.downloadUrl) {
-        const link = document.createElement('a');
-        link.className = 'dl-chip primary';
-        link.href = apk.downloadUrl;
-        if (apk.name) link.setAttribute('download', apk.name);
-        const label = document.createElement('span');
-        label.textContent = tr('releases.dlApk');
-        const size = document.createElement('span');
-        size.className = 'dl-chip-size notranslate';
-        size.setAttribute('translate', 'no');
-        size.textContent = formatSize(apk.size);
-        link.append(label, size);
-        downloadsRow.appendChild(link);
-      }
-
       if (installer?.downloadUrl) {
         const link = document.createElement('a');
         link.className = 'dl-chip primary';
@@ -799,6 +796,21 @@
         size.className = 'dl-chip-size notranslate';
         size.setAttribute('translate', 'no');
         size.textContent = formatSize(portable.size);
+        link.append(label, size);
+        downloadsRow.appendChild(link);
+      }
+
+      if (apk?.downloadUrl) {
+        const link = document.createElement('a');
+        link.className = installer?.downloadUrl ? 'dl-chip' : 'dl-chip primary';
+        link.href = apk.downloadUrl;
+        if (apk.name) link.setAttribute('download', apk.name);
+        const label = document.createElement('span');
+        label.textContent = tr('releases.dlApk');
+        const size = document.createElement('span');
+        size.className = 'dl-chip-size notranslate';
+        size.setAttribute('translate', 'no');
+        size.textContent = formatSize(apk.size);
         link.append(label, size);
         downloadsRow.appendChild(link);
       }
